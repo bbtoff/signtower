@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignTower</title>
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head><body>
+<div id="login" hidden><form class="login">
+<picture><source srcset="signtower.svg" media="(prefers-reduced-motion:reduce)"><img src="signtower.webp" alt="SignTower" width="690" height="525"></picture>
+<p class="sub">Affichage dynamique sur vos écrans</p><p id="loginText"></p>
+<label id="codeRow" hidden>Code d’installation<input id="cd" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH-JKMN"></label>
+<label>Identifiant<input id="lg" required autocomplete="username"></label>
+<label>Mot de passe<input id="pw" type="password" required autocomplete="current-password"></label><button class="b" id="loginBtn"></button><p class="ver" id="loginVer"></p></form></div>
+<div id="app" hidden>
+<aside><div class="brand"><picture><source srcset="signtower.svg" media="(prefers-reduced-motion:reduce)"><img src="signtower.webp" alt="SignTower" width="690" height="525"></picture></div>
+<button id="sos" hidden>🚨 Urgence</button>
+<nav><button data-tab="home"><i>🏠</i>Accueil</button>
+<h2 data-for="edit">Contenus</h2><button data-tab="files"><i>📁</i>Fichiers</button><button data-tab="lists"><i>🎞️</i>Listes</button><button data-tab="layouts"><i>🎨</i>Compositions</button>
+<h2>Diffusion</h2><button data-tab="plan"><i>📅</i>Programmation</button><button data-tab="screens"><i>📺</i>Écrans</button><button data-tab="proposals" hidden></button><button data-tab="trailers" hidden><i>🎬</i>Trailers</button><button data-tab="alert" hidden><i>📣</i>Messages</button>
+<h2 data-for="admin">Administration</h2><button data-tab="users" hidden><i>👤</i>Utilisateurs</button><button data-tab="postes" hidden><i>🖥️</i>Postes</button><button data-tab="settings" hidden><i>⚙️</i>Paramètres</button>
+<h2>Besoin d’aide</h2><button data-tab="help"><i>❓</i>Aide</button></nav>
+<footer><b id="who"></b><small id="role"></small><button id="pass">Changer mon mot de passe</button><button id="logout">Se déconnecter</button><small id="ver"></small></footer></aside>
+<div class="page"><div class="bar" id="top"></div><div id="alerts" role="alert" hidden></div>
+<main id="main"></main></div></div>
+<div id="msg" role="status" hidden></div>
+</body></html>

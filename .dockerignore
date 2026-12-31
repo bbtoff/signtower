@@ -1,0 +1,12 @@
+bin/
+obj/
+docs/
+.git/
+.github/
+unraid/
+**/bin/
+**/obj/
+Android/
+data/
+media/
+*.md

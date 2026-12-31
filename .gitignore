@@ -1,0 +1,8 @@
+bin/
+obj/
+*.exe
+data/
+Android/.gradle/
+Android/**/build/
+*.apk
+*.jks

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nuit">#08343e</color>
+    <color name="violet">#0b6b75</color>
+    <style name="Ecran" parent="@android:style/Theme.Material.Light.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/nuit</item>
+        <item name="android:colorAccent">@color/violet</item>
+        <item name="android:colorPrimary">@color/violet</item>
+    </style>
+</resources>

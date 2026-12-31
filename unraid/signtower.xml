@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>SignTower</Name>
+  <Repository>ghcr.io/bbtoff/signtower:latest</Repository>
+  <Registry>https://github.com/bbtoff/signtower/pkgs/container/signtower</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/bbtoff/signtower/issues</Support>
+  <Project>https://github.com/bbtoff/signtower</Project>
+  <Overview>Digital signage and emergency messages for the screens of a building (interface in French). Drag and drop images, videos, PDF and presentations, compose the screen in zones, schedule by day and hour, and see what every screen is showing. One button warns every screen and Windows PC at once. Affichage dynamique et messages d'alerte sur les écrans d'un bâtiment. First start: open the logs of the container to read the setup code.</Overview>
+  <Category>MediaApp:Video Productivity: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8085]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/bbtoff/signtower/main/unraid/signtower.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/bbtoff/signtower/main/Marque/icone.png</Icon>
+  <Config Name="Dossier des médias" Target="/media" Default="/mnt/user/signtower/media/" Mode="rw" Description="Où ranger les images, les vidéos et les PDF. Choisissez un partage avec assez de place. / Where images, videos and PDF are stored." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Données" Target="/data" Default="/mnt/user/appdata/signtower/" Mode="rw" Description="Réglages, comptes, clés et captures. À sauvegarder. / Settings, accounts, keys and captures." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Port des pages" Target="8085" Default="8085" Mode="tcp" Description="Pages de gestion, écrans et PC. / Web interface, screens and PCs." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Port chiffré (HTTPS)" Target="8443" Default="8443" Mode="tcp" Description="Pages de gestion chiffrées. Gardez 8443 des deux côtés. / Keep 8443 on both sides." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Adresse vue des écrans" Target="AdresseEcrans" Default="" Mode="" Description="Facultatif. Exemple : http://192.168.1.10:8085. Vide : l'adresse utilisée dans votre navigateur. / Optional. Server address as seen by the screens." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Compte qui possède les fichiers. 99 : nobody." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Groupe qui possède les fichiers. 100 : users." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+</Container>

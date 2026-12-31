@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' version '8.10.1' }
+
+// Même numéro de version que le serveur et le client Windows.
+def v = (file('../../Directory.Build.props').text =~ /<Version>(\d+)\.(\d+)\.(\d+)<\/Version>/)[0]
+
+android {
+    namespace 'io.github.bbtoff.signtower'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.bbtoff.signtower'
+        minSdk 21
+        targetSdk 34
+        versionName "${v[1]}.${v[2]}.${v[3]}"
+        versionCode v[1].toInteger() * 10000 + v[2].toInteger() * 100 + v[3].toInteger()
+    }
+    // La clé n'est jamais dans le dépôt : sans elle, Android refuserait les mises à jour, et n'importe qui pourrait en fabriquer.
+    if (System.getenv('TV_CLE')) {
+        signingConfigs { tv { storeFile file(System.getenv('TV_CLE')); storePassword System.getenv('TV_MDP'); keyAlias 'signtower'; keyPassword System.getenv('TV_MDP') } }
+        buildTypes { release { signingConfig signingConfigs.tv } }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { disable 'ExpiredTargetSdkVersion', 'OldTargetApi' } // hors du Play Store
+}

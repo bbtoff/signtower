@@ -1,0 +1,1 @@
+Déposez ici SignTower-TV.apk avant de fabriquer l'image : le serveur le propose alors à l'adresse /tv.

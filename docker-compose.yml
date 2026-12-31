@@ -1,0 +1,17 @@
+services:
+  signtower:
+    image: ghcr.io/bbtoff/signtower:latest
+    container_name: signtower
+    restart: unless-stopped
+    ports: # gardez les mêmes numéros des deux côtés
+      - "8085:8085" # pages de gestion, écrans et PC
+      - "8443:8443" # pages de gestion chiffrées
+    environment:
+      TZ: Europe/Paris # la programmation suit ce fuseau horaire
+      PUID: 1000
+      PGID: 1000
+      # Adresse du serveur vue des écrans. Facultatif : sinon, celle que vous utilisez dans le navigateur.
+      # AdresseEcrans: http://192.168.1.10:8085
+    volumes:
+      - ./data:/data # réglages, comptes, clés et captures
+      - ./media:/media # images, vidéos et PDF : changez la partie gauche pour les ranger ailleurs
