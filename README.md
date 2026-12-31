@@ -2,7 +2,7 @@
   <img src="Marque/signtower.gif" alt="Logo animé de SignTower : une tour dont le sommet est un écran, surmontée d'un feu d'alerte" width="380">
 </p>
 
-<p align="center"><strong>Les écrans de votre bâtiment, et l'alerte quand il le faut.</strong></p>
+<p align="center"><strong>Le digital signage de votre bâtiment, et l'alerte quand il le faut.</strong></p>
 
 <p align="center">
   <a href="#installer-sur-unraid">Unraid</a> ·
@@ -14,7 +14,7 @@
   <a href="#in-english">English</a>
 </p>
 
-SignTower diffuse vos affiches, vidéos, PDF et présentations sur les écrans d'un bâtiment : hall, cafétéria, salle d'attente, atelier. En cas d'urgence, un seul bouton prévient tous les écrans et tous les PC.
+SignTower est une solution de **digital signage** (affichage dynamique) à héberger soi-même. Vos affiches, vidéos, PDF et présentations passent sur les écrans du bâtiment : hall, cafétéria, salle d'attente, atelier. Vous choisissez à distance ce que chaque écran montre, et à quel moment. En cas d'urgence, un seul bouton prévient tous les écrans et tous les PC.
 
 Le serveur est une image Docker. Il se gère depuis un navigateur, et vos fichiers restent chez vous.
 
