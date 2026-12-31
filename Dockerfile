@@ -44,5 +44,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD curl -fsS http://
 ENTRYPOINT ["entree.sh"]
 CMD ["dotnet", "SignTower.Serveur.dll"]
 LABEL org.opencontainers.image.title="SignTower" \
+      org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.description="Affichage dynamique et messages d'alerte sur les écrans d'un bâtiment" \
       org.opencontainers.image.source="https://github.com/bbtoff/signtower"

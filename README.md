@@ -127,6 +127,10 @@ Tout se fabrique sous Linux, y compris les deux programmes Windows.
 
 SignTower is self-hosted digital signage for a building, with an emergency button that warns every screen and Windows PC at once. Drag and drop images, videos, PDF and PowerPoint files, split the screen into zones, schedule by day and hour, and see what each screen is showing. It runs as a Docker container, with an Unraid template. The interface is in French only for now. On first start, read the setup code in the container logs.
 
+## Licence
+
+SignTower est un logiciel libre, sous licence [AGPL-3.0](LICENSE). Vous pouvez l'utiliser, le modifier et le partager. Si vous diffusez une version modifiée, ou la proposez à d'autres par le réseau, vous devez aussi leur donner son code.
+
 ## Logiciels et données utilisés
 
 FFmpeg, LibreOffice, .NET, PDFium et SkiaSharp. Météo : MET Norway (CC BY 4.0). Villes : GeoNames (CC BY 4.0). Police du logo : Sora (OFL).

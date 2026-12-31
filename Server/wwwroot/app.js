@@ -41,7 +41,7 @@ async function alerts() {
 }
 setInterval(alerts, 15000);
 function enter() {
-  alerts(); $('#who').textContent = db.me.login; $('#role').textContent = 'Rôle : ' + ROLES[db.me.role]; $('#ver').textContent = 'SignTower ' + db.version;
+  alerts(); $('#who').textContent = db.me.login; $('#role').textContent = 'Rôle : ' + ROLES[db.me.role]; $('#ver').replaceChildren('SignTower ' + db.version, ...(db.docker ? [' · ', el('a', {href: 'https://github.com/bbtoff/signtower', target: '_blank', rel: 'noopener', style: 'color:inherit', textContent: 'Code source'})] : []));
   const role = db.me.role, limited = role === 'contributor'; // un contributeur ne voit que la programmation
   $('[data-tab=users]').hidden = $('[data-for=admin]').hidden = role !== 'admin'; $('[data-for=edit]').hidden = role !== 'admin' && role !== 'editor';
   for (const n of ['files', 'lists', 'layouts']) $(`[data-tab=${n}]`).hidden = limited || role === 'viewer';
