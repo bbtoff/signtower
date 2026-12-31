@@ -24,7 +24,7 @@ Le serveur est une image Docker. Il se gère depuis un navigateur, et vos fichie
 
 Glissez vos fichiers dans la page. Images, vidéos, PDF, PowerPoint : SignTower convertit ce que les écrans ne savent pas lire.
 
-![Une vidéo et une présentation sont déposées, puis converties](docs/deposer.gif)
+![Une vidéo et une présentation sont déposées, puis converties ; l'attente est accélérée](docs/deposer.gif)
 
 ## Composer
 

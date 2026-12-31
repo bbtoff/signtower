@@ -70,7 +70,8 @@ async function show(name, at) {
   ({home, files, lists, layouts, plan, screens, users: () => usersPage(main, async () => { await reload(); if (!db.me) return; if (db.me.role === 'admin') users2(); else enter(); }, passwordBox), proposals: validation, settings: () => run(() => settingsPage(main))(), postes: () => run(() => postesPage(main, show))(), trailers: () => run(() => trailersPage(main))(), alert: () => run(() => alertPage(main, show))(), help: () => helpPage(main, at)})[name]();
 }
 const refresh = async () => { await reload(); await show(tab); };
-document.querySelectorAll('[data-tab]').forEach(b => b.onclick = run(async () => { openList = null; await leave?.(); leave = null; await reload(); await show(b.dataset.tab); }));
+let clicks = 0; // le dernier onglet demandé l'emporte, même si une réponse plus ancienne arrive après
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = run(async () => { const n = ++clicks; openList = null; await leave?.(); leave = null; await reload(); if (n === clicks) await show(b.dataset.tab); }));
 $('#logout').onclick = run(async () => { await leave?.(); await api('POST', '/api/logout'); await start(); });
 
 /** Actualise la page tant que des conversions sont en cours. */

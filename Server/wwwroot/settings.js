@@ -44,12 +44,13 @@ export async function settingsPage(main) {
   };
   draw();
   const journal = el('pre', {className: 'journal', textContent: 'Chargement…'}), load = async () => { journal.textContent = (await api('GET', '/api/admin/settings/journal')).text || 'Rien à signaler.'; journal.scrollTop = journal.scrollHeight; };
-  main.replaceChildren(el('div', {className: 'stack'}, brandCard(), await httpsCard(seal), await mailCard(seal), updates, await directoryCard(seal),
+  const page = el('div', {className: 'stack'}, brandCard(), await httpsCard(seal), await mailCard(seal), updates, await directoryCard(seal),
     el('div', {className: 'card'}, el('h2', {textContent: 'Serveur'}), el('table', {className: 'facts'}, line('Adresse de cette page', location.origin), line('Nom du serveur', s.machine), line('En marche depuis', when(s.started)),
       line('Dossier des médias', s.mediaDir + (s.mediaOk ? '' : ' (introuvable)'), s.mediaOk), line('Place occupée par les médias', size(s.mediaBytes)), line('Place libre', s.mediaOk ? size(s.freeBytes) : 'Inconnue', !s.mediaOk || s.freeBytes > 5e9), line('Dossier des données', s.dataDir),
       line('Conversion des vidéos', s.videos ? 'Prête' : 'Absente' + (s.docker ? '' : ' : relancez l’installateur du serveur'), s.videos), line('Conversion des présentations', s.decks ? 'Prête' : 'LibreOffice n’est pas installé', s.decks)),
       el('p', {className: 'soft', textContent: s.docker ? 'Le dossier des médias et les ports se règlent dans le conteneur : modèle Unraid ou fichier docker-compose.yml.' : 'Le dossier des médias, l’installation de LibreOffice et le redémarrage se règlent dans « État du serveur », sur le serveur, car Windows y demande l’accord d’un administrateur.'})),
     el('div', {className: 'card'}, el('h2', {textContent: 'Journal'}), el('p', {textContent: 'Les derniers événements du serveur, utiles en cas de problème.'}), journal,
-      el('div', {className: 'row', style: 'margin-top:10px'}, el('button', {className: 'l', textContent: 'Copier le journal', onclick: () => copy(journal.textContent)}), el('button', {className: 'l', textContent: 'Actualiser', onclick: run(load)})))));
-  await load();
+      el('div', {className: 'row', style: 'margin-top:10px'}, el('button', {className: 'l', textContent: 'Copier le journal', onclick: () => copy(journal.textContent)}), el('button', {className: 'l', textContent: 'Actualiser', onclick: run(load)}))));
+  if (!document.querySelector('[data-tab=settings][aria-selected=true]')) return; // on a changé d'onglet pendant les demandes
+  main.replaceChildren(page); await load();
 }

@@ -13,13 +13,13 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'marque-')), svg = f => fs.rea
   await shot(img('logo.svg', 'width:270px'), 300, 220, 'logo.png', false);
   await shot(`<div style="width:100%;height:100%;background:linear-gradient(160deg,#0b6b75,#071a22);display:grid;place-items:center"><div style="background:#fff;border-radius:20px;padding:18px 10px;width:240px;text-align:center">${img('logo.svg', 'width:220px')}</div></div>`, 328, 628, 'bandeau.png', false);
   await shot(img('large.svg', 'width:270px'), 300, 114, 'entete.png', false);
-  // Logo animé : le feu s'allume, les ondes partent, le bandeau défile. Trois secondes, en boucle.
+  // Logo animé : le feu s'allume, les ondes partent, le texte du bandeau défile. Trois secondes, en boucle.
   const N = 60; await p.setViewportSize({width: 690, height: 525}); await p.setContent(`<style>body{margin:0}svg{display:block;width:690px;height:525px}</style>${svg('logo.svg')}`);
   for (let i = 0; i < N; i++) {
     await p.evaluate(t => {
       const wave = d => { const x = ((t * 2 - d) % 1 + 1) % 1; return x < .5 ? Math.sin(x * 2 * Math.PI) : 0; }, q = s => document.querySelector(s);
-      q('.o1').style.opacity = .15 + .85 * wave(.08); q('.o2').style.opacity = .1 + .9 * wave(.22); q('#feu').setAttribute('r', 9 + 2.5 * wave(0));
-      const x = t < .5 ? t * 2 : 2 - t * 2, e = x * x * (3 - 2 * x); q('#bandeau').setAttribute('width', 34 + 88 * e);
+      q('.o1').style.opacity = .15 + .85 * wave(.08); q('.o2').style.opacity = .1 + .9 * wave(.22); q('#feu').setAttribute('r', 7.5 + 2.5 * wave(0));
+      q('#texte').setAttribute('transform', `translate(${-168 * t} 0)`);
     }, i / N);
     await p.screenshot({path: `${tmp}/${String(i).padStart(3, '0')}.png`, omitBackground: true});
   }
