@@ -2,7 +2,7 @@
   <img src="Marque/signtower.gif" alt="Logo animé de SignTower : une tour dont le sommet est un écran, surmontée d'un feu d'alerte" width="380">
 </p>
 
-<p align="center"><strong>Le digital signage de votre bâtiment, et l'alerte quand il le faut.</strong></p>
+<p align="center"><strong>L'affichage dynamique (digital signage) de votre bâtiment, avec des messages d'alerte en complément.</strong></p>
 
 <p align="center">
   <a href="#installer-sur-unraid">Unraid</a> ·
@@ -14,7 +14,7 @@
   <a href="#in-english">English</a>
 </p>
 
-SignTower est une solution de **digital signage** (affichage dynamique) à héberger soi-même. Vos affiches, vidéos, PDF et présentations passent sur les écrans du bâtiment : hall, cafétéria, salle d'attente, atelier. Vous choisissez à distance ce que chaque écran montre, et à quel moment. En cas d'urgence, un seul bouton prévient tous les écrans et tous les PC.
+SignTower est un logiciel d'**affichage dynamique**, ou **digital signage**, à héberger soi-même. Vos affiches, vidéos, PDF et présentations passent sur les écrans du bâtiment : hall, cafétéria, salle d'attente, atelier. Vous choisissez à distance ce que chaque écran montre, et à quel moment. Un bouton peut aussi afficher un message d'alerte sur tous les écrans et tous les PC, [en complément](#prévenir-en-cas-durgence) de votre vrai système d'alarme.
 
 Le serveur est une image Docker. Il se gère depuis un navigateur, et vos fichiers restent chez vous.
 
@@ -49,7 +49,11 @@ Chacun son rôle : lecture seule, contributeur, éditeur ou administrateur. Les 
 Une personne habilitée clique sur « Urgence », puis maintient le bon message deux secondes. Les écrans passent en plein écran, et une fenêtre s'ouvre sur les PC Windows équipés. Après une alerte ou un exercice, un compte rendu dit quels appareils ont affiché le message, et en combien de temps.
 
 > [!IMPORTANT]
-> Ce message complète l'alarme sonore du bâtiment et ne la remplace jamais. Les textes fournis sont des exemples, à faire valider par le responsable de la sécurité.
+> **SignTower n'est pas un système d'alarme ou de sécurité, et ne remplace pas un vrai système d'urgence.** Il n'est ni certifié ni prévu pour répondre à une obligation légale, comme l'alarme incendie ou l'alerte d'un plan de mise en sûreté.
+>
+> Il peut être utile pour **des exercices**, en **complément** de votre système d'alarme, ou pour **dépanner** en attendant mieux. Ne comptez jamais sur lui seul : une panne de réseau, de courant, du serveur ou d'un appareil peut empêcher un message de s'afficher.
+>
+> En cas de danger, déclenchez d'abord l'alarme du bâtiment et appelez les secours. Les textes fournis sont des exemples, à faire valider par le responsable de la sécurité.
 
 L'alerte est désactivée au départ. Un administrateur l'active dans l'onglet « Postes ».
 
@@ -125,11 +129,15 @@ Tout se fabrique sous Linux, y compris les deux programmes Windows.
 
 ## In English
 
-SignTower is self-hosted digital signage for a building, with an emergency button that warns every screen and Windows PC at once. Drag and drop images, videos, PDF and PowerPoint files, split the screen into zones, schedule by day and hour, and see what each screen is showing. It runs as a Docker container, with an Unraid template. The interface is in French only for now. On first start, read the setup code in the container logs.
+SignTower is self-hosted digital signage for a building, with a button that shows an alert message on every screen and Windows PC at once. Drag and drop images, videos, PDF and PowerPoint files, split the screen into zones, schedule by day and hour, and see what each screen is showing. It runs as a Docker container, with an Unraid template. The interface is in French only for now. On first start, read the setup code in the container logs.
+
+**SignTower is not an alarm or life-safety system and does not replace one.** It is not certified and is not meant to meet any legal requirement. It can help with drills, or as a complement or stopgap. Never rely on it alone.
 
 ## Licence
 
 SignTower est un logiciel libre, sous licence [AGPL-3.0](LICENSE). Vous pouvez l'utiliser, le modifier et le partager. Si vous diffusez une version modifiée, ou la proposez à d'autres par le réseau, vous devez aussi leur donner son code.
+
+Il est fourni sans garantie, dans les limites prévues par la loi : voir les articles 15 à 17 de la licence.
 
 ## Logiciels et données utilisés
 

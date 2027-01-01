@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/bbtoff/signtower/issues</Support>
   <Project>https://github.com/bbtoff/signtower</Project>
-  <Overview>Digital signage and emergency messages for the screens of a building (interface in French). Drag and drop images, videos, PDF and presentations, compose the screen in zones, schedule by day and hour, and see what every screen is showing. One button warns every screen and Windows PC at once. Affichage dynamique et messages d'alerte sur les écrans d'un bâtiment. First start: open the logs of the container to read the setup code.</Overview>
+  <Overview>Digital signage and emergency messages for the screens of a building (interface in French). Drag and drop images, videos, PDF and presentations, compose the screen in zones, schedule by day and hour, and see what every screen is showing. One button shows an alert message on every screen and Windows PC at once. Not an alarm or life-safety system and not a replacement for one: for drills, or as a complement. Affichage dynamique (digital signage) pour les écrans d'un bâtiment. Les messages d'alerte ne remplacent pas un vrai système d'urgence : pour des exercices, en complément ou pour dépanner. First start: open the logs of the container to read the setup code.</Overview>
   <License>AGPL-3.0</License>
   <Category>MediaApp:Video Productivity: Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8085]/</WebUI>
