@@ -21,8 +21,9 @@ jobs:
           docker build -t signtower:essai .
           docker run -d --name essai -p 8085:8085 signtower:essai
           for i in $(seq 60); do curl -fs http://localhost:8085/api/me && break; sleep 1; done
-          curl -fs http://localhost:8085/api/me | grep -q "\"version\":\"$V\""; docker logs essai | grep -q "Code d'installation"
-          curl -fsI http://localhost:8085/client | grep -qi 'signtower-client.exe\|200'
+          curl -fs http://localhost:8085/api/me | grep "\"version\":\"$V\""
+          docker logs essai | grep "Code d'installation" > /dev/null
+          for p in client poste; do curl -fs -o "/tmp/$p.exe" "http://localhost:8085/$p"; [ "$(head -c 2 "/tmp/$p.exe")" = MZ ]; done
       - name: Publier
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
